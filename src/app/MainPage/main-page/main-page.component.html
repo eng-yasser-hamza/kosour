@@ -1,0 +1,166 @@
+<!-- Header -->
+<div id="credit-card-icon" class="top-title d-flex justify-content-center align-items-center">
+  <img
+    class="ms-auto mx-2"
+    style="width: 50px"
+    src="../../../assets/logoKousoor.jpg"
+    alt=""
+  />
+  <h4 class="text-center text-light">اطلب من فروج القصور</h4>
+  <i (click)="scroll()" class="text-light me-auto fa fa-credit-card mx-2" style="width: 50px;"><span class="mx-2">{{ cartArray.length }}</span></i>
+</div>
+
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-md-7 col-12">
+      <div class="card m-2">
+        <nav class="navbar navbar-expand navbar-light bg-light mx-auto ">
+          <div class="container">
+            <ul class="navbar-nav mb-0 d-flex justify-content-between">
+              <li
+                class="nav-item"
+                *ngFor="let item of items; let i = index"
+                [class.active]="i === activeIndex"
+              >
+                <a
+                  class="nav-link"
+                  [ngClass]="{
+                    'text-light': i === activeIndex,
+                    'text-blue': i !== activeIndex
+                  }"
+                  (click)="setActive(i)"
+                  >{{ item.item }}</a
+                >
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="container">
+        <div
+          *ngFor="let item of items; let i = index"
+          [hidden]="i !== activeIndex"
+        >
+          <h2 class="text-red">{{ item.item }}</h2>
+          @for (card of item.cards; track $index) {
+          <div class="card m-2">
+            <h4 class="m-1 text-blue">{{ card.title }}</h4>
+            <p class="m-1">{{ card.details }}</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <p class="m-1">السعر: {{ card.price }}</p>
+              <button
+                (click)="addItem(card.title, card.price)"
+                class="btn m-2"
+                style="background-color: red; color: white"
+              >
+                إضافة للطلب
+              </button>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+    <div class="col-md-5 col-12">
+      <div class="card mt-2">
+        <h5 id="send-order-section" class="m-2">تفاصيل الطلب</h5>
+        @for (cart of cartArray; track $index) {
+        <div class="card m-2">
+          <h5 class="mx-2">{{ cart.Title }}</h5>
+          <div class="mx-5 text-start">{{ cart.Price * cart.Number }}</div>
+          <div class="me-auto mx-3">
+            <div
+              class="d-flex w-100"
+              style="background-color: red; color: white"
+            >
+              <button class="btn" (click)="decrement(cart)">
+                @if(cart.Number === 1){
+                <i class="fa fa-trash text-light"></i>
+                }@else {
+                <i class="fa fa-minus text-light"></i>
+                }
+              </button>
+              <div
+                class="m-1 px-2"
+                style="background-color: white; color: black"
+              >
+                {{ cart.Number }}
+              </div>
+              <button class="btn" (click)="increment(cart)">
+                <i class="fa fa-plus text-light"></i>
+              </button>
+            </div>
+          </div>
+          <input
+            class="form-control m-2 w-75"
+            type="text"
+            name=""
+            id=""
+            [(ngModel)]="cart.Notes"
+            placeholder="أضف ملاحظات"
+          />
+        </div>
+        }
+        <div class="row">
+          <hr class="w-75 mx-auto" />
+          <div class="col-5 m-2">
+            <h6 class="mx-auto">المبلغ الإجمالي:</h6>
+            <h6 class="mx-auto">قيمة التوصيل:</h6>
+            <h6 class="mx-auto">المجموع النهائي:</h6>
+          </div>
+          <div class="col-5 m-2">
+            <div>{{ totalPrice }}</div>
+            <div>{{ delivary }}</div>
+            <div>{{ totalPrice + delivary }}</div>
+          </div>
+        </div>
+          <div
+            class="w-75 mx-auto my-3"
+            style="height: 4px; background-color: rgb(1, 1, 95)"
+          ></div>
+        <h5 class="m-2">وقت التوصيل</h5>
+        <div class="d-flex justify-content-between mx-5">
+          <div class="form-check d-flex">
+            <label class="form-check-label mx-2" for="fastDelivery">
+              بأسرع وقت
+            </label>
+            <input
+              class="form-check-input"
+              type="radio"
+              name="delivery"
+              id="fastDelivery"
+              value="fast"
+              checked
+            />
+          </div>
+          <div class="form-check d-flex">
+            <label class="form-check-label mx-2" for="laterDelivery">
+              طلب لاحق
+            </label>
+            <input
+              class="form-check-input"
+              type="radio"
+              name="delivery"
+              id="laterDelivery"
+              value="later"
+            />
+          </div>
+        </div>
+         <div
+            class="w-75 mx-auto my-3"
+            style="height: 4px; background-color: rgb(1, 1, 95)"
+          ></div>
+        <div class="m-2">
+          <h5>معلومات المشتري</h5>
+        <label for="">الاسم</label>
+        <input class="form-control" type="text" name="name" id="" [(ngModel)]="name">
+        <label for="">العنوان</label>
+        <input class="form-control" type="text" name="address" id="" [(ngModel)]="address">
+        </div>
+        <div class="mx-auto m-2">
+          <button (click)="sendMessage()" class="btn" style="background-color: red; color: white;">أرسل الطلب</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

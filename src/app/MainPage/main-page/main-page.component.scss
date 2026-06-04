@@ -1,0 +1,30 @@
+.top-title {
+  color: bisque;
+  background-color: red;
+  top: 0;
+  height: 60px;
+}
+.navbar {
+  cursor: pointer;
+}
+.navbar .nav-item.active {
+  background-color: red;
+  border-radius: 15%;
+}
+.nav-item.active {
+  color: white;
+}
+.card {
+  border: 1px solid rgba(128, 128, 128, 0.213);
+   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.text-red {
+  color: red;
+}
+.text-blue {
+  color: rgb(1, 1, 95);
+}
+input:focus {
+  box-shadow: none;
+  border: 1px sol;
+}
